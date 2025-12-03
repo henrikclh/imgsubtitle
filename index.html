@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图片字幕生成器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="header-left">
+                    <h1 data-i18n="title">图片字幕生成器</h1>
+                    <p class="developer-info">
+                        <span id="devText">
+                            <span data-i18n="developedBy">由</span>
+                            <a href="https://www.henrikclh.com" target="_blank" rel="noopener noreferrer" id="devLink">Henrik Cheung</a>
+                            <span data-i18n="developerName">(張樂衡)</span>
+                            <span data-i18n="developedBy2">開發</span>
+                        </span>
+                    </p>
+                </div>
+                <button id="langToggle" class="lang-toggle" title="Switch Language">
+                    <span id="langText">EN</span>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <!-- 控制面板区域 -->
+            <section class="control-panel">
+                <!-- 文件选择 -->
+                <div class="file-section">
+                    <label for="fileInput" class="file-label">
+                        <span class="file-button" data-i18n="selectFile">选择文件</span>
+                        <input type="file" id="fileInput" accept="image/*" hidden>
+                    </label>
+                    <span id="fileName" class="file-name" data-i18n="noFileSelected">未选择文件</span>
+                </div>
+
+                <!-- 字幕设置 -->
+                <div class="settings-section">
+                    <div class="setting-item">
+                        <label for="subtitleHeight" data-i18n="subtitleHeight">字幕高度(px):</label>
+                        <input type="number" id="subtitleHeight" min="20" max="100" value="70">
+                    </div>
+                    <div class="setting-item">
+                        <label for="fontSize" data-i18n="fontSize">字体大小(px):</label>
+                        <input type="number" id="fontSize" min="12" max="48" value="18">
+                    </div>
+                    <div class="setting-item">
+                        <label for="fontColor" data-i18n="fontColor">字体颜色:</label>
+                        <input type="color" id="fontColor" value="#FFFFFF">
+                    </div>
+                    <div class="setting-item">
+                        <label for="outlineColor" data-i18n="outlineColor">轮廓颜色:</label>
+                        <input type="color" id="outlineColor" value="#000000">
+                    </div>
+                </div>
+
+                <!-- 文本输入区域 -->
+                <div class="text-section">
+                    <label for="subtitleText" data-i18n="subtitleText">字幕文本:</label>
+                    <textarea id="subtitleText" data-i18n-placeholder="subtitleTextPlaceholder"></textarea>
+                </div>
+
+                <!-- 操作按钮 -->
+                <div class="button-section">
+                    <button id="generateBtn" class="btn btn-primary" data-i18n="generateBtn">生成字幕图片</button>
+                    <button id="saveBtn" class="btn btn-primary" disabled data-i18n="saveBtn">保存图片</button>
+                </div>
+            </section>
+
+            <!-- 预览区域 -->
+            <section class="preview-section">
+                <h2 data-i18n="preview">预览</h2>
+                <div id="previewContainer" class="preview-container">
+                    <div class="preview-placeholder">
+                        <p data-i18n="previewPlaceholder">请先选择图片并输入字幕文本，然后点击"生成字幕图片"</p>
+                    </div>
+                    <canvas id="previewCanvas" hidden></canvas>
+                    <div id="loadingIndicator" class="loading" hidden>
+                        <div class="spinner"></div>
+                        <p data-i18n="generating">正在生成...</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
